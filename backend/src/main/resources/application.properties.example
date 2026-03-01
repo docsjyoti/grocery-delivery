@@ -1,0 +1,6 @@
+# Copy this to application.properties and fill in values
+DB_URL=jdbc:postgresql://localhost:5432/grocery_db
+DB_USER=postgres
+DB_PASS=yourpassword
+JWT_SECRET=replace-with-a-very-long-random-256bit-secret
+STRIPE_SECRET_KEY=sk_test_YOUR_STRIPE_KEY

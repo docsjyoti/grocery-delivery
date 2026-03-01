@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Orders — GroceryGo Admin</title>
+    <link rel="stylesheet" href="../css/style.css"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo"><span class="logo-icon">🥦</span><span class="logo-text">GroceryGo</span></div>
+    <nav class="sidebar-nav">
+        <a href="../index.html" class="nav-item">📊 Dashboard</a>
+        <a href="orders.html"  class="nav-item active">📦 Orders</a>
+        <a href="products.html" class="nav-item">🛒 Products</a>
+        <a href="users.html"   class="nav-item">👤 Users</a>
+    </nav>
+</aside>
+<main class="main-content">
+    <header class="topbar">
+        <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+        <h1 class="page-title">Orders</h1>
+        <div class="topbar-right">
+            <select id="status-filter" onchange="filterOrders(this.value)" style="padding:6px 10px;border-radius:6px;border:1px solid #ddd;font-family:inherit;font-size:13px;">
+                <option value="">All Statuses</option>
+                <option>PENDING</option><option>CONFIRMED</option>
+                <option>PREPARING</option><option>OUT_FOR_DELIVERY</option>
+                <option>DELIVERED</option><option>CANCELLED</option>
+            </select>
+        </div>
+    </header>
+    <div class="content">
+        <section class="card">
+            <div class="card-header"><h2>All Orders</h2></div>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>#</th><th>Customer</th><th>Store</th><th>Items</th><th>Amount</th><th>Payment</th><th>Status</th><th>Date</th></tr></thead>
+                    <tbody id="orders-tbody">
+                        <tr><td colspan="8" class="loading-cell">Loading…</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+</main>
+<script src="../js/app.js"></script>
+<script>
+const mockOrders = [
+  {id:1042,customer:'Raj Kumar',  store:'Fresh Farms', items:4,amount:'₹233.00',payment:'CARD',status:'DELIVERED',  date:'01 Mar 2026'},
+  {id:1041,customer:'Priya Patel',store:'Daily Basket',items:2,amount:'₹187.50',payment:'COD', status:'PREPARING',  date:'01 Mar 2026'},
+  {id:1040,customer:'Anita Rao',  store:'Fresh Farms', items:1,amount:'₹99.00', payment:'CARD',status:'CONFIRMED',  date:'01 Mar 2026'},
+  {id:1039,customer:'Mohan Das',  store:'Daily Basket',items:6,amount:'₹312.00',payment:'WALLET',status:'PENDING', date:'28 Feb 2026'},
+  {id:1038,customer:'Sara Ali',   store:'Fresh Farms', items:1,amount:'₹56.00', payment:'CARD',status:'CANCELLED', date:'28 Feb 2026'},
+];
+let allOrders = [...mockOrders];
+
+function statusBadge(s){const m={PENDING:'badge-pending',CONFIRMED:'badge-confirmed',PREPARING:'badge-preparing',OUT_FOR_DELIVERY:'badge-out',DELIVERED:'badge-delivered',CANCELLED:'badge-cancelled'};return `<span class="badge ${m[s]||''}">${s.replace('_',' ')}</span>`;}
+
+function renderOrders(orders){
+  const tbody = document.getElementById('orders-tbody');
+  tbody.innerHTML = orders.length ? orders.map(o=>`<tr><td><strong>#${o.id}</strong></td><td>${o.customer}</td><td>${o.store}</td><td>${o.items}</td><td>${o.amount}</td><td>${o.payment}</td><td>${statusBadge(o.status)}</td><td>${o.date}</td></tr>`).join('') : '<tr><td colspan="8" class="loading-cell">No orders found</td></tr>';
+}
+
+function filterOrders(status){
+  renderOrders(status ? allOrders.filter(o=>o.status===status) : allOrders);
+}
+
+document.addEventListener('DOMContentLoaded',()=>renderOrders(allOrders));
+</script>
+</body>
+</html>

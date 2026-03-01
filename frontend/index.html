@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>GroceryGo — Admin Panel</title>
+    <link rel="stylesheet" href="css/style.css"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+    <div class="app-shell">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon">🛒</span>
+                    <span class="logo-text">GroceryGo</span>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-page="dashboard">
+                    <span class="nav-icon">📊</span><span>Dashboard</span>
+                </a>
+                <a href="pages/products.html" class="nav-item" data-page="products">
+                    <span class="nav-icon">🥦</span><span>Products</span>
+                </a>
+                <a href="pages/orders.html" class="nav-item" data-page="orders">
+                    <span class="nav-icon">📦</span><span>Orders</span>
+                </a>
+                <a href="pages/users.html" class="nav-item" data-page="users">
+                    <span class="nav-icon">👤</span><span>Users</span>
+                </a>
+                <a href="pages/stores.html" class="nav-item" data-page="stores">
+                    <span class="nav-icon">🏪</span><span>Stores</span>
+                </a>
+                <a href="pages/analytics.html" class="nav-item" data-page="analytics">
+                    <span class="nav-icon">📈</span><span>Analytics</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="#" class="nav-item" id="logoutBtn">
+                    <span class="nav-icon">🚪</span><span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main -->
+        <main class="main-content">
+            <header class="top-bar">
+                <button class="menu-toggle" id="menuToggle">☰</button>
+                <div class="top-bar-title">Dashboard</div>
+                <div class="top-bar-right">
+                    <span class="admin-badge">Admin</span>
+                    <img class="avatar" src="https://ui-avatars.com/api/?name=Admin&background=2E7D32&color=fff" alt="admin"/>
+                </div>
+            </header>
+
+            <!-- Stats Grid -->
+            <div class="page-body">
+                <div class="stats-grid" id="statsGrid">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background:#e8f5e9">🛒</div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="totalOrders">—</div>
+                            <div class="stat-label">Total Orders</div>
+                        </div>
+                        <div class="stat-trend positive">+12%</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background:#fff3e0">💰</div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="totalRevenue">—</div>
+                            <div class="stat-label">Revenue</div>
+                        </div>
+                        <div class="stat-trend positive">+8%</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background:#e3f2fd">👤</div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="totalUsers">—</div>
+                            <div class="stat-label">Customers</div>
+                        </div>
+                        <div class="stat-trend positive">+24%</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background:#fce4ec">🥦</div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="totalProducts">—</div>
+                            <div class="stat-label">Products</div>
+                        </div>
+                        <div class="stat-trend neutral">0%</div>
+                    </div>
+                </div>
+
+                <!-- Recent Orders Table -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Recent Orders</h3>
+                        <a href="pages/orders.html" class="btn btn-sm btn-outline">View All</a>
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="data-table" id="recentOrdersTable">
+                            <thead>
+                                <tr>
+                                    <th>#Order</th><th>Customer</th><th>Amount</th>
+                                    <th>Status</th><th>Date</th><th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ordersTableBody">
+                                <tr><td colspan="6" class="loading-row">Loading orders…</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="js/app.js"></script>
+</body>
+</html>

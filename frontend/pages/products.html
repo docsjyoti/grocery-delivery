@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Products — GroceryGo Admin</title>
+    <link rel="stylesheet" href="../css/style.css"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .product-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:16px; padding:20px; }
+        .product-card { background:#fff; border:1px solid #eee; border-radius:10px; padding:16px; font-size:13px; }
+        .product-card .name { font-weight:600; margin-bottom:4px; }
+        .product-card .cat  { color:#888; font-size:11px; margin-bottom:8px; }
+        .product-card .price-row { display:flex; justify-content:space-between; align-items:center; }
+        .stock-low { color:#D32F2F; font-size:11px; }
+        .stock-ok  { color:#2E7D32; font-size:11px; }
+    </style>
+</head>
+<body>
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo"><span class="logo-icon">🥦</span><span class="logo-text">GroceryGo</span></div>
+    <nav class="sidebar-nav">
+        <a href="../index.html"  class="nav-item">📊 Dashboard</a>
+        <a href="orders.html"   class="nav-item">📦 Orders</a>
+        <a href="products.html" class="nav-item active">🛒 Products</a>
+        <a href="users.html"    class="nav-item">👤 Users</a>
+    </nav>
+</aside>
+<main class="main-content">
+    <header class="topbar">
+        <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+        <h1 class="page-title">Products</h1>
+        <div class="topbar-right">
+            <input type="search" id="search-input" placeholder="Search products…" style="padding:6px 12px;border-radius:6px;border:1px solid #ddd;font-family:inherit;font-size:13px;" oninput="searchProducts(this.value)">
+            <button class="btn btn-sm">+ Add Product</button>
+        </div>
+    </header>
+    <div class="content">
+        <div class="product-grid" id="products-grid">
+            <div class="loading-cell">Loading products…</div>
+        </div>
+    </div>
+</main>
+<script src="../js/app.js"></script>
+<script>
+const products=[
+  {id:1,name:'Banana',cat:'Fruits',price:'₹29',unit:'1 dozen',stock:100,organic:false},
+  {id:2,name:'Apple',cat:'Fruits',price:'₹99',unit:'1 kg',stock:80,organic:true},
+  {id:3,name:'Mango',cat:'Fruits',price:'₹250',unit:'1 kg',stock:50,organic:true},
+  {id:4,name:'Tomato',cat:'Vegetables',price:'₹25',unit:'1 kg',stock:150,organic:true},
+  {id:5,name:'Spinach',cat:'Vegetables',price:'₹35',unit:'250 g',stock:8,organic:true},
+  {id:6,name:'Amul Milk',cat:'Dairy',price:'₹28',unit:'500 ml',stock:200,organic:false},
+  {id:7,name:'Paneer',cat:'Dairy',price:'₹75',unit:'200 g',stock:60,organic:false},
+  {id:8,name:'Bread',cat:'Bakery',price:'₹42',unit:'400 g',stock:70,organic:false},
+  {id:9,name:'Eggs',cat:'Bakery',price:'₹72',unit:'12 pcs',stock:150,organic:false},
+  {id:10,name:'Green Tea',cat:'Beverages',price:'₹90',unit:'25 bags',stock:60,organic:true},
+];
+let filtered=[...products];
+
+function renderProducts(list){
+  const grid=document.getElementById('products-grid');
+  grid.innerHTML=list.map(p=>`
+    <div class="product-card">
+      <div class="name">${p.organic?'🌱 ':''}${p.name}</div>
+      <div class="cat">${p.cat} · ${p.unit}</div>
+      <div class="price-row">
+        <strong>${p.price}</strong>
+        <span class="${p.stock<20?'stock-low':'stock-ok'}">Stock: ${p.stock}</span>
+      </div>
+    </div>`).join('');
+}
+
+function searchProducts(q){
+  filtered=products.filter(p=>p.name.toLowerCase().includes(q.toLowerCase())||p.cat.toLowerCase().includes(q.toLowerCase()));
+  renderProducts(filtered);
+}
+
+document.addEventListener('DOMContentLoaded',()=>renderProducts(products));
+</script>
+</body>
+</html>

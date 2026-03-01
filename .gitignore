@@ -1,0 +1,45 @@
+# ── Android ──────────────────────────────
+*.iml
+.gradle/
+local.properties
+/.idea/
+.DS_Store
+/build/
+android/app/release/
+android/**/*.apk
+android/**/*.aab
+android/**/*.class
+android/**/*.dex
+android/app/google-services.json
+
+# ── Maven / Backend ───────────────────────
+target/
+*.jar
+*.war
+!backend/libs/*.jar
+pom.xml.tag
+pom.xml.releaseBackup
+dependency-reduced-pom.xml
+
+# ── Frontend ──────────────────────────────
+node_modules/
+dist/
+.cache/
+
+# ── Secrets ───────────────────────────────
+.env
+.env.*
+!.env.example
+backend/src/main/resources/application-prod.properties
+*.keystore
+keystore.jks
+
+# ── IDE ───────────────────────────────────
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# ── Logs ──────────────────────────────────
+*.log
+logs/
